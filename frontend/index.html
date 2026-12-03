@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayJobs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>PayJobs</h1>
+    <nav>
+      <button class="aba ativa" data-alvo="aba-solicitacoes">Solicitações de serviço</button>
+      <button class="aba" data-alvo="aba-consulta">Consulta: prestadores bem avaliados</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="mensagem" class="mensagem" hidden></p>
+
+    <!-- CRUD de solicitações -->
+    <section id="aba-solicitacoes">
+      <div class="cartao">
+        <h2 id="titulo-form">Nova solicitação</h2>
+        <form id="form-solicitacao" class="grade">
+          <label>Cliente
+            <select id="campo-cliente" required></select>
+          </label>
+          <label>Categoria
+            <select id="campo-categoria" required></select>
+          </label>
+          <label>Estado
+            <select id="campo-estado"></select>
+          </label>
+          <label>Data e hora <small>(vazio = agora)</small>
+            <input type="datetime-local" id="campo-data">
+          </label>
+          <div class="acoes">
+            <button type="submit" id="btn-salvar">Cadastrar</button>
+            <button type="button" id="btn-cancelar" class="secundario" hidden>Cancelar edição</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="cartao">
+        <div class="cabecalho-lista">
+          <h2>Solicitações cadastradas</h2>
+          <label class="filtro">Filtrar por cliente
+            <select id="filtro-cliente"></select>
+          </label>
+        </div>
+        <div class="tabela-rolagem">
+          <table>
+            <thead>
+              <tr><th>Nº</th><th>Cliente</th><th>Categoria</th><th>Data e hora</th><th>Estado</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="corpo-solicitacoes"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário de consulta -->
+    <section id="aba-consulta" hidden>
+      <div class="cartao">
+        <h2>Prestadores com média de avaliação acima de um valor</h2>
+        <form id="form-consulta" class="grade">
+          <label>Média mínima (0 a 5)
+            <input type="number" id="campo-media" min="0" max="5" step="0.1" value="3.5" required>
+          </label>
+          <div class="acoes"><button type="submit">Consultar</button></div>
+        </form>
+      </div>
+      <div class="cartao" id="resultado-consulta" hidden>
+        <h2>Resultado</h2>
+        <div class="tabela-rolagem">
+          <table>
+            <thead><tr><th>Prestador</th><th>Nome</th><th>Média das notas</th><th>Avaliações</th></tr></thead>
+            <tbody id="corpo-consulta"></tbody>
+          </table>
+        </div>
+        <p id="sem-resultado" hidden>Nenhum prestador com média acima do valor informado.</p>
+        <h3>Consulta SQL executada</h3>
+        <pre id="sql-consulta"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
